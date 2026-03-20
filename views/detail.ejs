@@ -1,0 +1,38 @@
+<%- include("layouts/header") %>
+<%- include("layouts/navbar") %>
+
+<h1><%= title %></h1>
+
+<h2><%= item.name %></h2>
+<img src="<%= item.image %>" width="300">
+
+<p><%= item.description %></p>
+<p>Giá: <%= item.price %> VNĐ</p>
+
+<% if(item.hot){ %>
+  <p style="color:red">🔥 Món nổi bật</p>
+<% } else { %>
+  <p>Bình thường</p>
+<% } %>
+
+<% if(item.ingredients){ %>
+<h3>Nguyên liệu:</h3>
+<ul>
+  <% item.ingredients.forEach(i => { %>
+    <li><%= i %></li>
+  <% }) %>
+</ul>
+<% } %>
+
+<% if(item.recipe){ %>
+<h3>Cách làm:</h3>
+<ol>
+  <% item.recipe.forEach(step => { %>
+    <li><%= step %></li>
+  <% }) %>
+</ol>
+<% } %>
+
+<a href="/list">⬅ Quay lại</a>
+
+<%- include("layouts/footer") %>

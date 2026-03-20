@@ -1,0 +1,28 @@
+<%- include("layouts/header") %>
+<%- include("layouts/navbar") %>
+
+<h1><%= title %></h1>
+
+<% items.forEach(item => { %>
+  <div>
+
+    <!-- 👇 ĐÚNG CHỖ -->
+    <img src="<%= item.image %>" width="200">
+
+    <h3><%= item.name %></h3>
+    <p><%= item.description %></p>
+    <p>Giá: <%= item.price %> VNĐ</p>
+
+    <% if(item.hot) { %>
+      <p style="color:red">🔥 Món hot</p>
+    <% } else { %>
+      <p>Bình thường</p>
+    <% } %>
+
+    <a href="/detail/<%= item.id %>">Xem chi tiết</a>
+
+  </div>
+  <hr>
+<% }) %>
+
+<%- include("layouts/footer") %>
